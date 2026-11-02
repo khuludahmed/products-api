@@ -22,7 +22,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product addProduct(@RequestBody Product product){
+    public Product addProduct(@RequestBody DigitalProduct product){
         return productService.addProduct(product);
     }
 
@@ -36,4 +36,10 @@ public class ProductController {
         return productService.findByName(name);
 
     }
+
+    @GetMapping("/summaries")
+    public List<String> getAllSummaries(){
+        return productService.getAllSummaries();
+    }
+
 }

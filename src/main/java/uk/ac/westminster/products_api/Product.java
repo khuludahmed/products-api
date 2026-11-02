@@ -1,19 +1,19 @@
 package uk.ac.westminster.products_api;
 
-public class Product {
-
+public abstract class Product {
 
 
     private Long id;
     private String name;
     private double price;
 
-    public Product(){}
+    public Product() {
+    }
 
-    public Product(Long id,String name, double price){
-        this.id=id;
-        this.name=name;
-        this.price=price;
+    public Product(Long id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
     }
 
     //this is the bug that wouldnt create error message so error hard to detect
@@ -22,7 +22,7 @@ public class Product {
         return id;
     }
 
-    public String getName (){
+    public String getName() {
         return name;
     }
 
@@ -41,5 +41,6 @@ public class Product {
     public void setPrice(double price) {
         this.price = price;
     }
-}
 
+    public abstract String getSummary();
+}
