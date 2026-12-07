@@ -24,6 +24,7 @@ public class ProductService {
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
     public Product addProduct(Product product) {
+
         return repository.save(product);
     }
 
@@ -31,4 +32,6 @@ public class ProductService {
         findById(id);
         repository.delete(id);
     }
+
+
 }

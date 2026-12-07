@@ -16,12 +16,12 @@ public class ProductController {
 
     @GetMapping
     public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+        return productService.findAll();
     }
 
     @GetMapping("/{id}")
     public Product getById(@PathVariable Long id) {
-        return productService.getProductById(id);
+        return productService.findById(id);
     }
 
     @PostMapping
@@ -34,7 +34,7 @@ public class ProductController {
         productService.deleteProduct(id);
     }
 
-    @GetMapping("/products/search")
+    /*/@GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
 
@@ -44,5 +44,6 @@ public class ProductController {
     public List<String> getAllSummaries(){
         return productService.getAllSummaries();
     }
+    /*/
 
 }
